@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Meme Creator</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            background:#1a1a2e;
+            font-family:Arial;
+            color:white;
+            text-align:center;
+        }
+
+        .container{
+            width: 70%;
+            margin: 40px auto;
+            background:#0f1b33;
+            padding:35px;
+            border-radius:15px;
+            box-shadow:0 0 20px rgba(0,0,0,.7);
+        }
+
+        h1{
+            color:#00ffcc;
+            margin-bottom:25px;
+        }
+
+        /* Image field */
+        .form-group{
+            width: 90%;
+            margin: auto;
+            text-align:left;
+            margin-bottom:25px;
+        }
+
+        label{
+            font-size:20px;           /* 🔥 Increased Text Size */
+            font-weight:bold;
+            color:#00ffcc;
+        }
+
+        input{
+            width:100%;
+            padding:10px;              /* 🔥 Bigger Input */
+            border-radius:8px;
+            border:none;
+            font-size:18px;            /* 🔥 Bigger typing text */
+        }
+
+        /* Row side by side fields */
+        .row{
+            display:flex;
+            justify-content:space-between;
+            gap:20px;
+            width:90%;
+            margin:auto;
+        }
+
+        .field-box{
+            width:50%;
+            text-align:left;
+        }
+
+        .field-box input{
+            width:100%;
+            padding:12px;
+            border-radius:8px;
+            border:none;
+            font-size:18px;           /* 🔥 Bigger typing text */
+        }
+
+        button{
+            margin-top:25px;
+            padding:12px 30px;
+            background:#00ffcc;
+            border:none;
+            color:black;
+            font-weight:bold;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:18px;
+        }
+
+        button:hover{
+            background:#0affc4;
+        }
+
+        img{
+            margin-top:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px black;
+            max-height:300px;        /* 🔥 Image height reduced */
+            width:auto;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔥 AI Meme Poster Creator 🔥</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- Image Upload -->
+    <div class="form-group">
+        <label>Image:</label>
+        {{ form.image }}
+    </div>
+
+    <!-- Top & Bottom text side-by-side -->
+    <div class="row">
+        <div class="field-box">
+            <label>Top Text:</label>
+            {{ form.top_text }}
+        </div>
+
+        <div class="field-box">
+            <label>Bottom Text:</label>
+            {{ form.bottom_text }}
+        </div>
+    </div>
+
+    <button type="submit">Generate Meme</button>
+</form>
+
+{% if meme_img %}
+    <h2>Your Meme</h2>
+    <img src="{{ meme_img }}">
+{% endif %}
+
+</div>
+
+</body>
+</html>
